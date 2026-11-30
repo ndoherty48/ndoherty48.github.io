@@ -46,6 +46,7 @@ jobs:
           node-version: 24
         env:
           PUBLIC_COMMIT_SHA: ${{ github.sha }}
+          PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.CF_ANALYTICS_TOKEN }}
   deploy:
     needs: build
     runs-on: ubuntu-latest

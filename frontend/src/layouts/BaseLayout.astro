@@ -14,11 +14,24 @@ interface Props {
 }
 
 const { title, description, noindex } = Astro.props;
+
+// Cloudflare Web Analytics site token (public, not a secret). Only emitted in production builds.
+const cfAnalyticsToken = import.meta.env.PROD ? import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN : undefined;
 ---
 
 <html lang="en">
 	<head>
 		<MainHead title={title} description={description} noindex={noindex} />
+		{
+			cfAnalyticsToken && (
+				<script
+					is:inline
+					defer
+					src="https://static.cloudflareinsights.com/beacon.min.js"
+					data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+				/>
+			)
+		}
 	</head>
 	<body>
 		<div class="stack backgrounds">
